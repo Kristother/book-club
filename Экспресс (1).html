@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Книжный клуб — Убийство в Восточном экспрессе</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #080604;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    padding: 40px 20px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 580px;
+    background: #100d09;
+    border: 1px solid #2e2318;
+    position: relative;
+    overflow: hidden;
+    animation: fadeIn 1.4s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Corner ornaments */
+  .card::before, .card::after {
+    content: '';
+    position: absolute;
+    width: 52px; height: 52px;
+    border-color: #8a6830;
+    border-style: solid;
+    z-index: 4;
+    pointer-events: none;
+  }
+  .card::before { top: 10px; left: 10px; border-width: 1px 0 0 1px; }
+  .card::after  { bottom: 10px; right: 10px; border-width: 0 1px 1px 0; }
+
+  /* ── TRAIN ILLUSTRATION ── */
+  .train-scene {
+    width: 100%;
+    height: 200px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg,
+      #06060a 0%,
+      #0e0c14 35%,
+      #1a1510 65%,
+      #0a0805 100%
+    );
+  }
+
+  /* Stars */
+  .stars {
+    position: absolute;
+    inset: 0;
+  }
+  .star {
+    position: absolute;
+    background: #e8dcc8;
+    border-radius: 50%;
+    animation: twinkle var(--d, 3s) ease-in-out infinite alternate;
+    animation-delay: var(--delay, 0s);
+  }
+  @keyframes twinkle {
+    from { opacity: 0.2; }
+    to   { opacity: 0.9; }
+  }
+
+  /* Moon */
+  .moon {
+    position: absolute;
+    top: 18px; right: 60px;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 40%, #f5e6c0, #c9a050);
+    box-shadow: 0 0 18px 4px rgba(201,160,80,0.25);
+  }
+  .moon::after {
+    content: '';
+    position: absolute;
+    top: 3px; left: 7px;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: #0e0c14;
+  }
+
+  /* Mountains / silhouette */
+  .mountains {
+    position: absolute;
+    bottom: 48px;
+    left: 0; right: 0;
+  }
+
+  /* Train SVG wrapper — animated scroll */
+  .train-wrap {
+    position: absolute;
+    bottom: 42px;
+    left: 0;
+    animation: trainRide 18s linear infinite;
+    will-change: transform;
+  }
+  @keyframes trainRide {
+    from { transform: translateX(-520px); }
+    to   { transform: translateX(620px); }
+  }
+
+  /* Steam puffs */
+  .steam {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(220,210,190,0.18);
+    animation: puff var(--pd, 2s) ease-out infinite;
+    animation-delay: var(--pdelay, 0s);
+  }
+  @keyframes puff {
+    0%   { transform: translateY(0) scale(0.5); opacity: 0.5; }
+    100% { transform: translateY(-38px) scale(2.2); opacity: 0; }
+  }
+
+  /* Rails */
+  .rails {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 44px;
+  }
+
+  /* ── CARD CONTENT ── */
+  .track-line {
+    height: 3px;
+    background: repeating-linear-gradient(
+      90deg,
+      #8a6830 0px, #8a6830 16px,
+      transparent 16px, transparent 26px
+    );
+    opacity: 0.6;
+  }
+
+  .inner {
+    padding: 36px 48px 38px;
+    position: relative;
+  }
+
+  .inner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%238a6830' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #8a6830;
+    margin-bottom: 20px;
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #2e2318 30%, #2e2318 70%, transparent);
+    margin: 18px 0;
+  }
+
+  .author {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: #6a5030;
+    letter-spacing: 0.14em;
+    margin-bottom: 8px;
+  }
+
+  h1 {
+    font-family: 'IM Fell English', serif;
+    font-weight: 400;
+    font-size: 30px;
+    line-height: 1.22;
+    color: #e0d0b0;
+    letter-spacing: 0.01em;
+  }
+  h1 em { font-style: italic; color: #c9a050; }
+
+  .description {
+    font-size: 15.5px;
+    line-height: 1.8;
+    color: #9a8868;
+    font-weight: 300;
+    font-style: italic;
+    border-left: 2px solid #2e2318;
+    padding-left: 16px;
+    margin: 20px 0;
+  }
+
+  .meta-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .meta-icon { font-size: 12px; color: #8a6830; flex-shrink: 0; }
+  .meta-text { font-size: 11px; letter-spacing: 0.12em; color: #6a5030; text-transform: uppercase; }
+  .meta-value {
+    font-family: 'IM Fell English', serif;
+    font-size: 16px;
+    color: #c9a050;
+    letter-spacing: 0.02em;
+    margin-left: auto;
+  }
+
+  .bottom-ornament {
+    text-align: center;
+    margin-top: 26px;
+    color: #2e2318;
+    font-size: 16px;
+    letter-spacing: 0.6em;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+
+  <!-- ── TRAIN SCENE ── -->
+  <div class="train-scene">
+
+    <!-- Stars -->
+    <div class="stars">
+      <div class="star" style="width:1.5px;height:1.5px;top:12%;left:8%;--d:2.8s;--delay:0s"></div>
+      <div class="star" style="width:1px;height:1px;top:20%;left:18%;--d:3.5s;--delay:0.4s"></div>
+      <div class="star" style="width:2px;height:2px;top:8%;left:30%;--d:2.2s;--delay:0.9s"></div>
+      <div class="star" style="width:1px;height:1px;top:25%;left:42%;--d:4s;--delay:0.2s"></div>
+      <div class="star" style="width:1.5px;height:1.5px;top:14%;left:55%;--d:2.6s;--delay:1.1s"></div>
+      <div class="star" style="width:1px;height:1px;top:30%;left:68%;--d:3.1s;--delay:0.6s"></div>
+      <div class="star" style="width:2px;height:2px;top:10%;left:78%;--d:2.4s;--delay:1.4s"></div>
+      <div class="star" style="width:1px;height:1px;top:22%;left:88%;--d:3.8s;--delay:0.3s"></div>
+      <div class="star" style="width:1.5px;height:1.5px;top:5%;left:95%;--d:2.9s;--delay:0.7s"></div>
+      <div class="star" style="width:1px;height:1px;top:35%;left:25%;--d:3.3s;--delay:1.2s"></div>
+      <div class="star" style="width:1px;height:1px;top:18%;left:50%;--d:2.5s;--delay:0.5s"></div>
+      <div class="star" style="width:2px;height:2px;top:6%;left:14%;--d:4.2s;--delay:1.6s"></div>
+    </div>
+
+    <!-- Moon -->
+    <div class="moon"></div>
+
+    <!-- Mountain silhouette -->
+    <svg class="mountains" viewBox="0 0 580 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="0,80 60,20 120,55 190,5 270,45 340,15 420,50 490,10 580,40 580,80" fill="#0d0a08"/>
+      <polygon points="0,80 40,40 100,65 160,30 230,60 300,35 380,65 450,25 530,55 580,35 580,80" fill="#110e0a"/>
+    </svg>
+
+    <!-- Animated train -->
+    <div class="train-wrap">
+      <!-- Steam puffs above chimney (chimney is ~42px from left of train SVG) -->
+      <div class="steam" style="width:10px;height:10px;left:38px;bottom:68px;--pd:1.6s;--pdelay:0s"></div>
+      <div class="steam" style="width:7px;height:7px;left:44px;bottom:66px;--pd:1.6s;--pdelay:0.5s"></div>
+      <div class="steam" style="width:9px;height:9px;left:36px;bottom:64px;--pd:1.6s;--pdelay:1s"></div>
+
+      <svg width="340" height="66" viewBox="0 0 340 66" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- === LOCOMOTIVE === -->
+        <!-- Wheels -->
+        <circle cx="58" cy="52" r="11" stroke="#8a6830" stroke-width="1.5" fill="#1a1410"/>
+        <circle cx="58" cy="52" r="5" stroke="#8a6830" stroke-width="1" fill="#100d09"/>
+        <circle cx="90" cy="52" r="11" stroke="#8a6830" stroke-width="1.5" fill="#1a1410"/>
+        <circle cx="90" cy="52" r="5" stroke="#8a6830" stroke-width="1" fill="#100d09"/>
+        <circle cx="122" cy="52" r="11" stroke="#8a6830" stroke-width="1.5" fill="#1a1410"/>
+        <circle cx="122" cy="52" r="5" stroke="#8a6830" stroke-width="1" fill="#100d09"/>
+        <circle cx="30" cy="56" r="7" stroke="#8a6830" stroke-width="1.2" fill="#1a1410"/>
+
+        <!-- Connecting rod -->
+        <line x1="58" y1="52" x2="90" y2="52" stroke="#8a6830" stroke-width="1.5"/>
+        <line x1="90" y1="52" x2="122" y2="52" stroke="#8a6830" stroke-width="1.5"/>
+
+        <!-- Boiler body -->
+        <rect x="22" y="28" width="120" height="22" rx="3" fill="#1e1810" stroke="#3a2e1a" stroke-width="1"/>
+        <!-- Boiler dome -->
+        <ellipse cx="100" cy="28" rx="14" ry="7" fill="#241e12" stroke="#3a2e1a" stroke-width="1"/>
+        <!-- Chimney -->
+        <rect x="38" y="16" width="8" height="14" rx="1" fill="#241e12" stroke="#3a2e1a" stroke-width="1"/>
+        <rect x="35" y="14" width="14" height="4" rx="1" fill="#2e2618" stroke="#3a2e1a" stroke-width="1"/>
+        <!-- Cab -->
+        <rect x="118" y="18" width="34" height="32" rx="2" fill="#1e1810" stroke="#3a2e1a" stroke-width="1"/>
+        <!-- Cab window -->
+        <rect x="124" y="22" width="10" height="10" rx="1" fill="#0d0a06" stroke="#8a6830" stroke-width="0.8"/>
+        <rect x="138" y="22" width="10" height="10" rx="1" fill="#0d0a06" stroke="#8a6830" stroke-width="0.8"/>
+        <!-- Cab roof -->
+        <rect x="116" y="15" width="38" height="5" rx="1" fill="#2e2618" stroke="#3a2e1a" stroke-width="1"/>
+        <!-- Headlight -->
+        <circle cx="22" cy="36" r="4" fill="#2e2618" stroke="#8a6830" stroke-width="0.8"/>
+        <circle cx="22" cy="36" r="2" fill="#c9a050" opacity="0.6"/>
+        <!-- Cowcatcher -->
+        <polygon points="4,50 22,42 22,50" fill="#241e12" stroke="#3a2e1a" stroke-width="1"/>
+        <!-- Smoke box detail -->
+        <line x1="22" y1="32" x2="36" y2="32" stroke="#3a2e1a" stroke-width="0.8"/>
+        <line x1="22" y1="36" x2="36" y2="36" stroke="#3a2e1a" stroke-width="0.8"/>
+        <line x1="22" y1="40" x2="36" y2="40" stroke="#3a2e1a" stroke-width="0.8"/>
+        <!-- Running board -->
+        <rect x="18" y="48" width="136" height="3" rx="1" fill="#2e2618" stroke="#3a2e1a" stroke-width="0.8"/>
+
+        <!-- === WAGON 1 === -->
+        <rect x="160" y="22" width="82" height="32" rx="2" fill="#1a1510" stroke="#2e2318" stroke-width="1"/>
+        <!-- Wagon roof -->
+        <rect x="158" y="19" width="86" height="5" rx="1" fill="#241e12" stroke="#2e2318" stroke-width="0.8"/>
+        <!-- Windows -->
+        <rect x="167" y="27" width="12" height="9" rx="1" fill="#0d0a06" stroke="#8a6830" stroke-width="0.7"/>
+        <rect x="184" y="27" width="12" height="9" rx="1" fill="#0d0a06" stroke="#8a6830" stroke-width="0.7"/>
+        <rect x="201" y="27" width="12" height="9" rx="1" fill="#0d0a06" stroke="#8a6830" stroke-width="0.7"/>
+        <rect x="218" y="27" width="12" height="9" rx="1" fill="#c9a050" stroke="#8a6830" stroke-width="0.7" opacity="0.4"/>
+        <!-- Wheels -->
+        <circle cx="178" cy="56" r="8" stroke="#8a6830" stroke-width="1.2" fill="#1a1410"/>
+        <circle cx="178" cy="56" r="3.5" stroke="#8a6830" stroke-width="0.8" fill="#100d09"/>
+        <circle cx="224" cy="56" r="8" stroke="#8a6830" stroke-width="1.2" fill="#1a1410"/>
+        <circle cx="224" cy="56" r="3.5" stroke="#8a6830" stroke-width="0.8" fill="#100d09"/>
+        <!-- Coupling -->
+        <line x1="152" y1="38" x2="160" y2="38" stroke="#3a2e1a" stroke-width="1.5"/>
+
+        <!-- === WAGON 2 === -->
+        <rect x="252" y="22" width="82" height="32" rx="2" fill="#1a1510" stroke="#2e2318" stroke-width="1"/>
+        <rect x="250" y="19" width="86" height="5" rx="1" fill="#241e12" stroke="#2e2318" stroke-width="0.8"/>
+        <rect x="259" y="27" width="12" height="9" rx="1" fill="#0d0a06" stroke="#8a6830" stroke-width="0.7"/>
+        <rect x="276" y="27" width="12" height="9" rx="1" fill="#c9a050" stroke="#8a6830" stroke-width="0.7" opacity="0.35"/>
+        <rect x="293" y="27" width="12" height="9" rx="1" fill="#0d0a06" stroke="#8a6830" stroke-width="0.7"/>
+        <rect x="310" y="27" width="12" height="9" rx="1" fill="#0d0a06" stroke="#8a6830" stroke-width="0.7"/>
+        <circle cx="270" cy="56" r="8" stroke="#8a6830" stroke-width="1.2" fill="#1a1410"/>
+        <circle cx="270" cy="56" r="3.5" stroke="#8a6830" stroke-width="0.8" fill="#100d09"/>
+        <circle cx="316" cy="56" r="8" stroke="#8a6830" stroke-width="1.2" fill="#1a1410"/>
+        <circle cx="316" cy="56" r="3.5" stroke="#8a6830" stroke-width="0.8" fill="#100d09"/>
+        <line x1="244" y1="38" x2="252" y2="38" stroke="#3a2e1a" stroke-width="1.5"/>
+
+        <!-- Rails -->
+        <line x1="0" y1="64" x2="340" y2="64" stroke="#3a2e1a" stroke-width="1.5"/>
+        <line x1="0" y1="66" x2="340" y2="66" stroke="#2e2318" stroke-width="1"/>
+        <!-- Sleepers (ties) -->
+        <line x1="10"  y1="61" x2="10"  y2="66" stroke="#241e12" stroke-width="2"/>
+        <line x1="30"  y1="61" x2="30"  y2="66" stroke="#241e12" stroke-width="2"/>
+        <line x1="50"  y1="61" x2="50"  y2="66" stroke="#241e12" stroke-width="2"/>
+        <line x1="70"  y1="61" x2="70"  y2="66" stroke="#241e12" stroke-width="2"/>
+        <line x1="90"  y1="61" x2="90"  y2="66" stroke="#241e12" stroke-width="2"/>
+        <line x1="110" y1="61" x2="110" y2="66" stroke="#241e12" stroke-width="2"/>
+        <line x1="130" y1="61" x2="130" y2="66" stroke="#241e12" stroke-width="2"/>
+        <line x1="150" y1="61" x2="150" y2="66" stroke="#241e12" stroke-width="2"/>
+        <line x1="170" y1="61" x2="170" y2="66" stroke="#241e12" stroke-width="2"/>
+        <line x1="190" y1="61" x2="190" y2="66" stroke="#241e12" stroke-width="2"/>
+        <line x1="210" y1="61" x2="210" y2="66" stroke="#241e12" stroke-width="2"/>
+        <line x1="230" y1="61" x2="230" y2="66" stroke="#241e12" stroke-width="2"/>
+        <line x1="250" y1="61" x2="250" y2="66" stroke="#241e12" stroke-width="2"/>
+        <line x1="270" y1="61" x2="270" y2="66" stroke="#241e12" stroke-width="2"/>
+        <line x1="290" y1="61" x2="290" y2="66" stroke="#241e12" stroke-width="2"/>
+        <line x1="310" y1="61" x2="310" y2="66" stroke="#241e12" stroke-width="2"/>
+        <line x1="330" y1="61" x2="330" y2="66" stroke="#241e12" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <!-- Static ground rail (visual) -->
+    <svg class="rails" viewBox="0 0 580 44" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="0" y1="28" x2="580" y2="28" stroke="#2e2318" stroke-width="1.5"/>
+      <line x1="0" y1="32" x2="580" y2="32" stroke="#1e1810" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <!-- ── CONTENT ── -->
+  <div class="track-line"></div>
+  <div class="inner">
+    <div class="label">Книжный клуб · Следующая книга</div>
+
+    <div class="author">Агата Кристи</div>
+    <h1><em>Убийство<br>в Восточном экспрессе</em></h1>
+
+    <div class="divider"></div>
+
+    <p class="description">
+      Снежная ночь. Поезд застрял в сугробах на безымянном перегоне.
+      Среди пассажиров — убийца. И лишь Эркюль Пуаро способен распутать
+      этот клубок, где каждый говорит правду — и лжёт одновременно.
+    </p>
+
+    <div class="divider"></div>
+
+    <div class="meta-row">
+      <span class="meta-icon">✦</span>
+      <span class="meta-text">Начало чтения</span>
+      <span class="meta-value">18 марта</span>
+    </div>
+    <div class="meta-row">
+      <span class="meta-icon">✦</span>
+      <span class="meta-text">Продолжительность</span>
+      <span class="meta-value">4 недели</span>
+    </div>
+
+    <div class="bottom-ornament">· · · ✦ · · ·</div>
+  </div>
+  <div class="track-line"></div>
+</div>
+</body>
+</html>
